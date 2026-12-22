@@ -1,9 +1,9 @@
 # calc (raiz do módulo)
 
-Pacote Go `calc` com operações aritméticas simples. Tem `Soma`, `Divide` e `Maior`. `Maior` devolve o maior de três inteiros. `Divide` devolve erro quando o divisor é zero, em vez de gerar panic.
+Pacote Go `calc` com operações aritméticas simples. Tem `Soma`, `Divide`, `Maior` e `Minimo`. `Maior` devolve o maior de três inteiros e `Minimo` o menor. `Divide` devolve erro quando o divisor é zero, em vez de gerar panic.
 
 ## Arquivos
-- `calc.go`: `Soma`, `Divide`, `Maior` e o erro `ErrDivisaoPorZero`.
+- `calc.go`: `Soma`, `Divide`, `Maior`, `Minimo` e o erro `ErrDivisaoPorZero`.
 - `calc_test.go`: testes do pacote.
 
 ## Testes
@@ -11,6 +11,7 @@ Pacote Go `calc` com operações aritméticas simples. Tem `Soma`, `Divide` e `M
 - `TestDivide`: verifica a divisão normal (10/2 = 5), o truncamento (7/2 = 3) e um caso negativo (-9/3 = -3), sem erro.
 - `TestDividePorZero`: verifica que dividir por zero devolve `ErrDivisaoPorZero` (checado com `errors.Is`) e resultado 0.
 - `TestMaior`: verifica que `Maior` acha o maior quando ele está no início, no meio ou no fim, com três valores iguais, com dois iguais sendo o maior e com todos negativos.
+- `TestMinimo`: verifica que `Minimo` acha o menor no início, no meio ou no fim, com três iguais, com dois iguais sendo o menor, com todos negativos e com os extremos de `int`.
 
 ## Como rodar os testes
 `go test ./...`
