@@ -21,3 +21,4 @@ O gate completo é `scripts/gate.sh`.
 ## Decisões desta pasta
 - Erro sentinela `ErrDivisaoPorZero` para a divisão por zero, divisão inteira com truncamento: [decisões](docs/decisoes/2026-12-22-adicionar-divide-com-erro-para-divisao-por-zero.md).
 - `Maior` usa o `max` nativo do Go: [decisões](docs/decisoes/2026-12-22-adicionar-maior-que-devolve-o-maior-de-tres-inteir.md).
+- `Minimo` usa o `min` nativo do Go: [decisões](docs/decisoes/2026-12-22-adicionar-minimo-que-devolve-o-menor-de-tres-intei.md).
