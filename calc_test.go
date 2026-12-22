@@ -54,3 +54,20 @@ func TestMaior(t *testing.T) {
 		}
 	}
 }
+
+func TestMinimo(t *testing.T) {
+	casos := []struct{ a, b, c, want int }{
+		{1, 5, 3, 1},
+		{5, 1, 3, 1},
+		{5, 3, 1, 1},
+		{4, 4, 4, 4},
+		{2, 2, 7, 2},
+		{-5, -1, -3, -5},
+	}
+	for _, c := range casos {
+		got := Minimo(c.a, c.b, c.c)
+		if got != c.want {
+			t.Fatalf("Minimo(%d, %d, %d) deveria dar %d, deu %d", c.a, c.b, c.c, c.want, got)
+		}
+	}
+}

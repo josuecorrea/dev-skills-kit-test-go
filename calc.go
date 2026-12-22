@@ -19,3 +19,6 @@ func Divide(a, b int) (int, error) {
 
 // Maior devolve o maior entre a, b e c.
 func Maior(a, b, c int) int { return max(a, b, c) }
+
+// Minimo devolve o menor entre a, b e c.
+func Minimo(a, b, c int) int { return min(a, b, c) }
