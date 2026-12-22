@@ -16,11 +16,11 @@ Se o projeto já existe, a arquitetura e os padrões **não** são definidos aqu
 
 ## Mapa do código
 Uma linha por pasta de código, com link para o README dela. Mantido pelo agente `documenter` a cada entrega.
-- (vazio até a primeira entrega)
+- [. (raiz)](README.md) — pacote `calc`: `Soma` e `Divide`
 
 ## Decisões do projeto
 Índice dos arquivos em `docs/decisoes/`, um por entrega, com as escolhas feitas pela IA e o motivo de cada uma. Mantido pelo agente `documenter`; o revisor humano confere antes do merge.
-- (vazio até a primeira entrega)
+- [2026-12-22 · Adicionar Divide com erro para divisão por zero](docs/decisoes/2026-12-22-adicionar-divide-com-erro-para-divisao-por-zero.md)
 
 ## Regras inegociáveis
 - Nunca rode `git push`, `git merge`, `git rebase` nem `gh ...`: o orquestrador (`scripts/dev-flow.sh`) faz commit, push, PR e merge.
