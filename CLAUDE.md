@@ -16,10 +16,11 @@ Se o projeto já existe, a arquitetura e os padrões **não** são definidos aqu
 
 ## Mapa do código
 Uma linha por pasta de código, com link para o README dela. Mantido pelo agente `documenter` a cada entrega.
-- [. (raiz)](README.md) — pacote `calc`: `Soma` e `Divide`
+- [. (raiz)](README.md) — pacote `calc`: `Soma`, `Divide` e `Maior`
 
 ## Decisões do projeto
 Índice dos arquivos em `docs/decisoes/`, um por entrega, com as escolhas feitas pela IA e o motivo de cada uma. Mantido pelo agente `documenter`; o revisor humano confere antes do merge.
+- [2026-12-22 · Adicionar Maior, que devolve o maior de três inteiros](docs/decisoes/2026-12-22-adicionar-maior-que-devolve-o-maior-de-tres-inteir.md)
 - [2026-12-22 · Adicionar Divide com erro para divisão por zero](docs/decisoes/2026-12-22-adicionar-divide-com-erro-para-divisao-por-zero.md)
 
 ## Regras inegociáveis

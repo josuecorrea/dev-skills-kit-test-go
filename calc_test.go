@@ -37,3 +37,20 @@ func TestDividePorZero(t *testing.T) {
 		t.Fatalf("Divide(5, 0) deveria dar 0, deu %d", got)
 	}
 }
+
+func TestMaior(t *testing.T) {
+	casos := []struct{ a, b, c, want int }{
+		{9, 3, 5, 9},
+		{3, 9, 5, 9},
+		{3, 5, 9, 9},
+		{4, 4, 4, 4},
+		{7, 7, 2, 7},
+		{-5, -1, -3, -1},
+	}
+	for _, c := range casos {
+		got := Maior(c.a, c.b, c.c)
+		if got != c.want {
+			t.Fatalf("Maior(%d, %d, %d) deveria dar %d, deu %d", c.a, c.b, c.c, c.want, got)
+		}
+	}
+}

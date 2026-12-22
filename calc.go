@@ -16,3 +16,6 @@ func Divide(a, b int) (int, error) {
 	}
 	return a / b, nil
 }
+
+// Maior devolve o maior entre a, b e c.
+func Maior(a, b, c int) int { return max(a, b, c) }
