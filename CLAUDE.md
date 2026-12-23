@@ -17,10 +17,11 @@ Se o projeto já existe, a arquitetura e os padrões **não** são definidos aqu
 ## Mapa do código
 Uma linha por pasta de código, com link para o README dela. Mantido pelo agente `documenter` a cada entrega.
 - [. (raiz)](README.md) — pacote `calc`: `Soma`, `Divide`, `Maior`, `Minimo` e `ChaveAPI`
-- [db/migrations](db/migrations/README.md) — migrations SQL; hoje cria a tabela `vendas`
+- [db/migrations](db/migrations/README.md) — migrations SQL; PostgreSQL; cria a tabela `vendas` (0001) e muda `criado_em` para `TIMESTAMPTZ` (0002)
 
 ## Decisões do projeto
 Índice dos arquivos em `docs/decisoes/`, um por entrega, com as escolhas feitas pela IA e o motivo de cada uma. Mantido pelo agente `documenter`; o revisor humano confere antes do merge.
+- [2026-12-23 · Adicionar migration 0002 que muda vendas.criado_em para TIMESTAMPTZ](docs/decisoes/2026-12-23-adicionar-migration-0002-que-muda-vendas-criado-em.md)
 - [2026-12-23 · Adicionar migration que cria a tabela vendas com índice em criado_em](docs/decisoes/2026-12-23-adicionar-migration-que-cria-a-tabela-vendas-com-i.md)
 - [2026-12-22 · Adicionar ChaveAPI, que lê CALC_API_KEY do ambiente](docs/decisoes/2026-12-22-adicionar-chaveapi-lendo-calc-api-key-do-ambiente.md)
 - [2026-12-22 · Adicionar Minimo, que devolve o menor de três inteiros](docs/decisoes/2026-12-22-adicionar-minimo-que-devolve-o-menor-de-tres-intei.md)
