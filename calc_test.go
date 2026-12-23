@@ -3,8 +3,49 @@ package calc
 import (
 	"errors"
 	"math"
+	"os"
 	"testing"
 )
+
+func TestChaveAPIPresente(t *testing.T) {
+	const valorFicticio = "valor-ficticio-de-teste"
+	t.Setenv("CALC_API_KEY", valorFicticio)
+	got, err := ChaveAPI()
+	if err != nil {
+		t.Fatalf("ChaveAPI() não deveria dar erro, deu %v", err)
+	}
+	if got != valorFicticio {
+		t.Fatal("ChaveAPI() deveria devolver o valor configurado")
+	}
+}
+
+func TestChaveAPIVazia(t *testing.T) {
+	t.Setenv("CALC_API_KEY", "")
+	got, err := ChaveAPI()
+	if !errors.Is(err, ErrChaveAPIAusente) {
+		t.Fatalf("ChaveAPI() deveria dar ErrChaveAPIAusente, deu %v", err)
+	}
+	if got != "" {
+		t.Fatal("ChaveAPI() deveria devolver string vazia com erro")
+	}
+	if err.Error() != "variável de ambiente CALC_API_KEY ausente ou vazia" {
+		t.Fatalf("mensagem de erro inesperada: %v", err)
+	}
+}
+
+func TestChaveAPIAusente(t *testing.T) {
+	t.Setenv("CALC_API_KEY", "")
+	if err := os.Unsetenv("CALC_API_KEY"); err != nil {
+		t.Fatalf("falha ao remover CALC_API_KEY: %v", err)
+	}
+	got, err := ChaveAPI()
+	if !errors.Is(err, ErrChaveAPIAusente) {
+		t.Fatalf("ChaveAPI() deveria dar ErrChaveAPIAusente, deu %v", err)
+	}
+	if got != "" {
+		t.Fatal("ChaveAPI() deveria devolver string vazia com erro")
+	}
+}
 
 func TestSoma(t *testing.T) {
 	if Soma(2, 3) != 5 {
