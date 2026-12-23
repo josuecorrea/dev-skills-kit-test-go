@@ -5,6 +5,7 @@ Pacote Go `calc` com operações aritméticas simples. Tem `Soma`, `Divide`, `Ma
 ## Arquivos
 - `calc.go`: `Soma`, `Divide`, `Maior`, `Minimo`, `ChaveAPI` e os erros `ErrDivisaoPorZero` e `ErrChaveAPIAusente`.
 - `calc_test.go`: testes do pacote.
+- `migrations_test.go`: testes que leem `db/migrations/0001_criar_vendas.sql` como texto, sem executá-lo.
 
 ## Testes
 - `TestSoma`: verifica que 2 + 3 dá 5.
@@ -16,6 +17,13 @@ Pacote Go `calc` com operações aritméticas simples. Tem `Soma`, `Divide`, `Ma
 - `TestChaveAPIVazia`: verifica que, com a variável vazia, `ChaveAPI` devolve `""` e `ErrChaveAPIAusente`, e que a mensagem do erro é a fixa.
 - `TestChaveAPIAusente`: verifica que, com a variável removida do ambiente, `ChaveAPI` devolve `""` e `ErrChaveAPIAusente`.
 
+Testes de `migrations_test.go`:
+- `TestMigrationVendasCriaTabela`: verifica que a migration cria a tabela `vendas` com as quatro colunas, todas `NOT NULL`, e `valor` como `DECIMAL(12,2)`.
+- `TestMigrationVendasTemChavePrimaria`: verifica que `id` é declarado como chave primária.
+- `TestMigrationVendasTemIndiceCriadoEm`: verifica que existe o índice `ix_vendas_criado_em` sobre `criado_em`.
+- `TestContemSQLSemIndice`: verifica que o verificador acusa ausência quando o SQL não tem o índice.
+- `TestContemSQLIgnoraFormatacao`: verifica que o verificador ignora maiúsculas, quebras de linha e espaços extras.
+
 ## Como rodar os testes
 `go test ./...`
 
@@ -26,3 +34,4 @@ O gate completo é `scripts/gate.sh`.
 - `Maior` usa o `max` nativo do Go: [decisões](docs/decisoes/2026-12-22-adicionar-maior-que-devolve-o-maior-de-tres-inteir.md).
 - `Minimo` usa o `min` nativo do Go: [decisões](docs/decisoes/2026-12-22-adicionar-minimo-que-devolve-o-menor-de-tres-intei.md).
 - `ChaveAPI` lê `CALC_API_KEY`, usa um só erro para ausente e vazia e não expõe o valor em erros ou testes: [decisões](docs/decisoes/2026-12-22-adicionar-chaveapi-lendo-calc-api-key-do-ambiente.md). Variável descrita em [configuração](docs/configuracao.md).
+- Testes estáticos da migration `vendas`, sem executar SQL: [decisões](docs/decisoes/2026-12-23-adicionar-migration-que-cria-a-tabela-vendas-com-i.md).
